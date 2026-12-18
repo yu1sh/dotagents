@@ -2,6 +2,11 @@
 
 私が普段使っているエージェント用スキルをまとめたリポジトリです。
 
+- Codex
+- Claude Code
+- Antigravity
+- Qwen Code
+
 ## 初回セットアップ
 
 ```sh
