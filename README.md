@@ -32,7 +32,7 @@ git pull --ff-only
 python3 install.py
 ```
 
-## スキルを追加・編集する
+## Skills
 
 - `skills/` → Codex・Antigravity・Qwen Code
 - `claude/skills/` → Claude Code
