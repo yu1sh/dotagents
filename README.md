@@ -40,7 +40,7 @@ python3 install.py
 
 対象のフォルダ内でスキルを追加・編集し、コミットしてプッシュします。`skills/` のスキルを Claude Code でも使う場合は、`claude/skills/` にそのスキルへのリンクを置きます。
 
-## 個人ルールも同期する
+## AGENTS.md
 
 Codex 用のルールは `instructions/codex/AGENTS.md`、Claude Code と Antigravity の共用ルールは `instructions/shared/AGENTS.md` にあります。
 
