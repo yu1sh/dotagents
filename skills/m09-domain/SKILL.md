@@ -169,6 +169,6 @@ mod order {
 | 状況 | 参照先 |
 |------|-----|
 | 型駆動の実装 | m05-type-driven |
-| 集約の所有権 | m01-ownership |
+| 集約の所有権 | [m01-ownership](../rust-review/references/basics/m01-ownership/guide.md) |
 | ドメインのエラー処理 | m13-domain-error |
 | 特定ドメインのルール | domain-* |

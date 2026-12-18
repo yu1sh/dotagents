@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 from datetime import datetime
+import os
 from pathlib import Path
 import stat
 
@@ -10,6 +11,47 @@ SKILL_ROOTS = (
     ("claude/skills", ".claude/skills"),
     ("antigravity/skills", ".gemini/config/skills"),
 )
+
+RETIRED_SHARED = (
+    "coordinate-agents", "focused-debug", "ja-humanizer", "manage-agent-pair",
+    "semantic-code-search", "m01-ownership", "m02-resource", "m03-mutability",
+    "m14-mental-model", "m15-anti-pattern",
+)
+RETIRED_CODEX = (
+    "astra-task-brief", "astra-verify-done", "astra-ui", "astra-motion",
+    "astra-spec-first", "astra-subagents", "astra-evals",
+)
+
+
+def points_to(link, destination):
+    return link.is_symlink() and Path(os.path.abspath(link.parent / link.readlink())) == destination
+
+
+def retire_links(repo, home, backup_root, dry_run):
+    def retire(link):
+        backup = backup_root / link.relative_to(home)
+        if not dry_run:
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            link.rename(backup)
+        print(f"{'would ' if dry_run else ''}retire: {link} (backup: {backup})")
+
+    for name in RETIRED_SHARED + RETIRED_CODEX:
+        source = repo / "skills" / name
+        if source.exists():
+            continue
+        shared = home / ".agents/skills" / name
+        managed = points_to(shared, source)
+        if name in RETIRED_SHARED:
+            claude = home / ".claude/skills" / name
+            old_source = repo / "claude/skills" / name
+            if not old_source.exists() and (
+                points_to(claude, old_source)
+                or points_to(claude, source)
+                or (managed and points_to(claude, shared))
+            ):
+                retire(claude)
+        if managed:
+            retire(shared)
 
 
 def skill_contents(directory):
@@ -117,6 +159,8 @@ def install(repo, home, adopt, dry_run, instructions=False):
                 conflicts += 1
     if instructions:
         conflicts += install_instructions(repo, home, backup_root, adopt, dry_run)
+    if not conflicts:
+        retire_links(repo, home, backup_root, dry_run)
     return 1 if conflicts else 0
 
 

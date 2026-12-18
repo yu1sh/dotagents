@@ -141,6 +141,6 @@ impl Amount {
 | 状況 | 参照先 |
 |------|-----|
 | 値オブジェクトの設計 | m09-domain |
-| 不変データのための所有権 | m01-ownership |
-| 共有のための Arc | m02-resource |
+| 不変データのための所有権 | [m01-ownership](../rust-review/references/basics/m01-ownership/guide.md) |
+| 共有のための Arc | [m02-resource](../rust-review/references/basics/m02-resource/guide.md) |
 | エラー処理 | m13-domain-error |

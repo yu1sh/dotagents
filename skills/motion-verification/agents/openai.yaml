@@ -1,0 +1,3 @@
+interface:
+  display_name: "Motion Verification"
+  short_description: "Check motion in the running scene or exported video"

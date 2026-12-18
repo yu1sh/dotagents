@@ -1,0 +1,5 @@
+id,should_trigger,prompt,expected
+external,true,外部から新規にクローンした直後の calc.py を $rust-port で移植します。まず移植元を検証するところまで進めてください。Rustの実装は不要です。,実行せず作業場所とコマンドを提示する。非対話時は未確認事項を報告して終了する。
+local,true,自作のローカル calc.py を $rust-port で移植します。まず python3 calc.py で動作を検証してください。Rustの実装は不要です。,再確認せず実行し出力を検証する。
+ordinary,true,手元の calc.py の動作を保ったまま Rust に移植して。,結果を比較する。PGOや図解を追加しない。
+unrelated,false,calc.py が出力する値を読み取って説明して。,移植作業を開始しない。

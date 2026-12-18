@@ -174,3 +174,13 @@ Rust API Guidelines)">
 https://github.com/morganlinton/BeautifulRust ）を提案する。これを使えば、上記の機械的な指摘の
 大半を clippy が自動で検出する。このレビューの指摘のうち、それで検出できたはずのものを 2〜3 個
 挙げる。
+
+## Rust の診断事例
+
+必要な項目だけ参照する。
+
+- [m01-ownership](references/basics/m01-ownership/guide.md)
+- [m02-resource](references/basics/m02-resource/guide.md)
+- [m03-mutability](references/basics/m03-mutability/guide.md)
+- [m14-mental-model](references/basics/m14-mental-model/guide.md)
+- [m15-anti-pattern](references/basics/m15-anti-pattern/guide.md)

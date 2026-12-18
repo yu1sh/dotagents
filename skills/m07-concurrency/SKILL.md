@@ -216,7 +216,7 @@ do_async().await;
 
 | 場面 | 参照 |
 |------|-----|
-| スマートポインタの選択 | m02-resource |
-| 内部可変性 | m03-mutability |
+| スマートポインタの選択 | [m02-resource](../rust-review/references/basics/m02-resource/guide.md) |
+| 内部可変性 | [m03-mutability](../rust-review/references/basics/m03-mutability/guide.md) |
 | 性能チューニング | m10-performance |
 | ドメインごとの並行性の要件 | domain-* |

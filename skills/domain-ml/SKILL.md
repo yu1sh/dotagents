@@ -34,7 +34,7 @@ RUST: 参照、ビュー、インプレース演算
 ### GPU の活用
 
 ```
-RULE: GPU の効率のために操作をバッチ化する
+RULE: スループットを優先する場合はバッチ処理を検討し、待ち時間とメモリ消費を測る。低遅延が必要なら単件処理も比較する
 WHY: カーネル起動ごとに GPU のオーバーヘッドがかかる
 RUST: バッチサイズ、非同期のデータ読み込み
 ```
@@ -154,7 +154,7 @@ async fn batch_predict(inputs: Vec<Vec<f32>>, batch_size: usize) -> Vec<Vec<f32>
 | 間違い | ドメイン違反 | 修正 |
 |---------|-----------------|-----|
 | テンソルをクローンする | メモリの無駄 | ビューを使う |
-| 1 件ずつ推論する | GPU を使い切れない | バッチ処理 |
+| 単件推論で処理量が不足する | GPU 利用率が低い場合 | バッチ処理 |
 | リクエストごとにモデルを読み込む | 遅い | シングルトンパターン |
 | 同期的なデータ読み込み | GPU が遊ぶ | 非同期パイプライン |
 
@@ -178,4 +178,4 @@ async fn batch_predict(inputs: Vec<Vec<f32>>, batch_size: usize) -> Vec<Vec<f32>
 | パフォーマンス | m10-performance |
 | 遅延初期化 | m12-lifecycle |
 | 非同期パターン | m07-concurrency |
-| メモリ効率 | m01-ownership |
+| メモリ効率 | [m01-ownership](../rust-review/references/basics/m01-ownership/guide.md) |

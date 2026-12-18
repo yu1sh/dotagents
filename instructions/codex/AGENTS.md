@@ -4,6 +4,8 @@
 - Locate unfamiliar code with Semble (`semble`) first. For version-specific library docs, prefer the Context7 CLI (`ctx7`).
 - In a sandboxed session, request escalated permissions to run `gh` outside the sandbox. Inside it the keyring token is unavailable, so every call fails with HTTP 401 even though the login is valid.
 
+For example, run `semble search "<behavior>" . --top-k 5 --max-snippet-lines 12` from the project root.
+
 ## Code
 
 - Add a dependency only when the task cannot reasonably be done without it.
@@ -13,34 +15,19 @@
 
 ## Subagents
 
-- Delegate when a task has two or more independent parts with separate deliverables, such as separate research questions, separate PRs, or modules with non-overlapping files. Keep sequential or single-file work in one agent.
+- Delegate independent work when it materially improves quality or reduces completion time. Keep sequential or single-file work in one agent.
 - Give parallel writers non-overlapping files or separate worktrees.
 - Limit concurrent builds and tests. When done, stop the background jobs you started and delete your temporary files.
 
-<!-- BEGIN 101-percent-of-astra-6.3 -->
-# AGENTS.md for GPT-6.3 Astra
+## Skills
+- Follow explicitly requested skills and project requirements. For routine work, choose the simplest approach that satisfies the request.
+- Use skills when they add tool knowledge, domain expertise, or verification that matters for the task. Treat examples as options. Preserve safety, compatibility and acceptance criteria.
+- For ambiguous tasks, identify the goal, constraints and observable result. Ask only about missing decisions that materially affect the outcome.
+- For instruction changes, use $instruction-evaluation to compare behavior. Add a general rule only after a repeated mistake ($astra-retro).
 
-Hard rules only. Workflows live in skills. Codex shows the model only skill names and locations, so the table below says which skill to open for which task.
-Add a line here only after the same mistake happens twice ($astra-retro).
-
-## Which skill to open
-When a task matches a line below, read that skill's SKILL.md before you start, even if the user did not name it. Usually one skill per task is enough.
-- Building or fixing a UI, a page or a screen: $astra-ui
-- Animation, motion, a game scene or a video: $astra-motion
-- Work that splits into independent parts, or parallel agents: $astra-subagents
-- A refactor, rename, dependency upgrade or migration: $astra-refactor
-- Reviewing a diff or a pull request, or writing review rules: $astra-code-review
-- Security review, secrets, .env, permissions, sandbox or MCP setup: $astra-security
-- Something new or big that needs a plan first: $astra-spec-first
-- A vague request for a non-trivial task: $astra-task-brief
-- A long task that can check its own progress: $astra-persistent-mode
-- Pushing one number overnight (speed, size, a score): $astra-overnight
-- Choosing the model, effort or speed, or a cost question: $astra-pick-effort
-- Checking whether a rule or skill really helps: $astra-evals
-- Old AGENTS.md or prompts written for older models: $astra-tune-instructions
-- The same mistake happened twice: $astra-retro
-- Project notes, or a wiki in docs/wiki: $astra-wiki
-- Before you say done on any task with code changes: $astra-verify-done
+### Specialized skills to consider
+- For Anneal commands and receipts, see $cargo-anneal. For Anneal specification quality or Lean proof scaling, see $spec-authoring or $proof-scaling.
+- For a post-verification audit of what Anneal proved versus what ships, see $boundary-audit. For Rust unsafe invariants, see $unsafe-checker.
 
 ## Act inside the scope
 - For multi-step work, state the result, how you will verify it, and which decisions you may make on your own.
@@ -59,7 +46,7 @@ When a task matches a line below, read that skill's SKILL.md before you start, e
 ## Working style
 - Keep one chat per coherent unit of work.
 - If the project has docs/wiki/index.md, read it before you start. After work that changes how the project works, update it with $astra-wiki.
-- Use subagents only for bounded, independent work, one writer per file. Each one uses its own tokens. Plan the split with $astra-subagents.
+- Use subagents only for bounded, independent work, one writer per file. Each one uses its own tokens.
 - For a high-impact regression, have a separate reviewer try to disprove the diagnosis before you fix it.
 - During long work, send a brief update roughly every 60 seconds, then carry on.
 
@@ -68,4 +55,3 @@ When a task matches a line below, read that skill's SKILL.md before you start, e
 - For a visual bug, save the view and repeat the same interaction after the fix.
 - Don't mock or weaken tests just to make them pass.
 - End with what you verified, what the checks didn't cover, and any unresolved questions.
-<!-- END 101-percent-of-astra-6.3 -->

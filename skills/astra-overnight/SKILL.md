@@ -1,9 +1,9 @@
 ---
 name: astra-overnight
-description: Run an overnight loop that pushes one number (speed, size, score). Each try is one commit on its own branch, kept if the number improves, reverted if not, logged in results.tsv, with no stops to ask. Use when a command prints the number. From Andrej Karpathy's autoresearch.
+description: Run an overnight loop that pushes one number (speed, size, score). Each try is one commit on its own branch, kept if the number improves, reverted if not, logged in results.tsv, with no stops to ask. Use only for an explicitly requested optimization loop with an agreed budget. From Andrej Karpathy's autoresearch.
 ---
 
-# Overnight loop for Astra 6.3
+# Overnight loop for a measurable objective
 
 Adapted from Andrej Karpathy's [autoresearch](https://github.com/karpathy/autoresearch) `program.md` (MIT, per its README). His version tunes a model's training script. This one works for any project where one command prints one number.
 
@@ -21,8 +21,8 @@ Karpathy: "a user might leave you running while they sleep. If each experiment t
 Agree on each item and put it in the brief below.
 
 1. **Metric.** The exact command, the line it prints and the direction. Example: `npm run bench > run.log 2>&1`, then `grep "^score:" run.log`, higher is better.
-2. **Files Astra may change.** Everything else is read-only.
-3. **The judge is read-only:** the metric script, the tests it scores and their data. Karpathy's agent may not "Modify `prepare.py`. It is read-only." If Astra could edit the judge, the number would get better while the code doesn't.
+2. **Files the agent may change.** Everything else is read-only.
+3. **The judge is read-only:** the metric script, the tests it scores and their data. Karpathy's agent may not "Modify `prepare.py`. It is read-only." If the agent could edit the judge, the number would get better while the code doesn't.
 4. **Time per try and a hard limit.** Karpathy: 5 minutes per run, and "If a run exceeds 10 minutes, kill it and treat it as a failure".
 5. **A fresh branch** from a clean working tree: `git checkout -b astra-overnight/<tag>`. The branch must not exist yet.
 6. **`results.tsv`** with a header row, left untracked by git. Tab-separated: Karpathy notes that "commas break in descriptions".
@@ -59,11 +59,9 @@ Stop only when:
 - the baseline itself fails, so there is nothing to compare against;
 - every idea left needs something outside the agreed scope. Log it and skip it; don't work around it.
 
-## Start it in Codex
+## Before starting
 
-- Codex CLI 0.178.0 or newer: run `/goal` on its own, then send the brief below. See `$astra-persistent-mode`.
-- A budget written only in the prompt is advisory. To stop at a token budget, ask for one when you set the goal. Codex sets a goal token budget only when you ask for one, and the goal stops with the status `budget_limited` when it runs out.
-- Tell the user before you start: a night of tries uses a lot of tokens.
+Confirm that the user requested an extended run and understands the cost. Check that the environment can enforce the agreed limits. See [a version-specific example](references/codex-example.md) if needed.
 
 ## Brief template
 

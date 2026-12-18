@@ -151,7 +151,7 @@ user-invocable: false
 
 | 状況 | 参照先 |
 |------|-----|
-| clone の削減 | m01-ownership |
+| clone の削減 | [m01-ownership](../rust-review/references/basics/m01-ownership/guide.md) |
 | 並行性の選択肢 | m07-concurrency |
-| スマートポインタの選択 | m02-resource |
+| スマートポインタの選択 | [m02-resource](../rust-review/references/basics/m02-resource/guide.md) |
 | ドメインの要件 | domain-* |

@@ -6,6 +6,8 @@
 - When the implementation location is unknown, localize with Semble first. For version-specific library docs, prefer Context7 CLI.
 - Avoid overdefensive code: for very unlikely edge cases, explain the likelihood and ask before adding safeguards. Validate external data once at the boundary. Keep single-use logic inline.
 
+For example, run `semble search "<behavior>" . --top-k 5 --max-snippet-lines 12` from the project root.
+
 ## Tools
 
 - Always run `gh` outside the sandbox (`dangerouslyDisableSandbox: true`). Inside it the keyring token is unavailable, so every call fails with HTTP 401.

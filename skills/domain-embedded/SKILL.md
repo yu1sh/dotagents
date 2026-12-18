@@ -172,7 +172,7 @@ fn main() -> ! {
 
 | 状況 | 参照先 |
 |------|-----|
-| 静的メモリ | m02-resource |
-| 内部可変性 | m03-mutability |
+| 静的メモリ | [m02-resource](../rust-review/references/basics/m02-resource/guide.md) |
+| 内部可変性 | [m03-mutability](../rust-review/references/basics/m03-mutability/guide.md) |
 | 割り込みのパターン | m07-concurrency |
 | ハードウェア向けの unsafe | unsafe-checker |

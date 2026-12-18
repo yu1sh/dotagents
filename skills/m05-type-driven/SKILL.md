@@ -172,4 +172,4 @@ impl Connection<Connected> {
 | ドメインモデリング | m09-domain |
 | トレイト設計 | m04-zero-cost |
 | コンストラクタでのエラー処理 | m06-error-handling |
-| アンチパターン | m15-anti-pattern |
+| アンチパターン | [m15-anti-pattern](../rust-review/references/basics/m15-anti-pattern/guide.md) |

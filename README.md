@@ -29,8 +29,21 @@ python3 install.py --adopt
 
 ```sh
 git pull --ff-only
+python3 install.py --dry-run
 python3 install.py
 ```
+
+廃止・改名されたスキルについて、このリポジトリを指す旧リンクは `~/.dotagents-backups/` に退避します。独自のリンクや実体のあるフォルダは残します。競合がある場合は退避を保留するので、表示された競合を解消してから再実行してください。
+
+旧名をプロジェクトの指示や自動化で指定している場合は、次の名前に更新してください。
+
+- `astra-ui` → `ui-verification`
+- `astra-motion` → `motion-verification`
+- `astra-spec-first` → `implementation-planning`
+- `astra-subagents` → `agent-coordination`
+- `astra-evals` → `instruction-evaluation`
+
+日本語の文体見本は [natural-japanese](skills/natural-japanese/SKILL.md)、Rust の基礎的な診断事例は [rust-review](skills/rust-review/SKILL.md) から参照できます。
 
 ## Skills
 

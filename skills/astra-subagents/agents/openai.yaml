@@ -1,3 +1,0 @@
-interface:
-  display_name: "Astra: subagents"
-  short_description: "Split work across subagents, one writer per file, merge on evidence"

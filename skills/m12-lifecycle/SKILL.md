@@ -171,7 +171,7 @@ fn get_config() -> &'static Config {
 
 | 状況 | 参照先 |
 |------|-----|
-| スマートポインタ | m02-resource |
+| スマートポインタ | [m02-resource](../rust-review/references/basics/m02-resource/guide.md) |
 | スレッド安全な初期化 | m07-concurrency |
 | ドメインのスコープ | m09-domain |
 | クリーンアップ中のエラー | m06-error-handling |

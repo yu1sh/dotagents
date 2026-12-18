@@ -163,4 +163,4 @@ Use ? → Need context?
 | ドメインのエラー戦略 | m13-domain-error |
 | crate の境界 | m11-ecosystem |
 | 型安全なエラー | m05-type-driven |
-| メンタルモデル | m14-mental-model |
+| メンタルモデル | [m14-mental-model](../rust-review/references/basics/m14-mental-model/guide.md) |

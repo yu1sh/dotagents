@@ -68,10 +68,10 @@ A refactor is not a bug fix. If you find a bug, note it and fix it in its own pa
 
 ## 6. Big refactors in parallel
 
-- One theme per agent, one writer per file. Plan the split with $astra-subagents.
+- One theme per agent, one writer per file. Plan the split with $agent-coordination.
 - Parts that edit the same files run in separate worktrees. Codex best practices list this mistake: "Running live tasks on the same files without using Git worktrees".
 - A long migration that can check its own progress: $astra-persistent-mode.
-- Finish with $astra-verify-done.
+- Verify behavior in the real target and review the merged diff.
 
 ## Don't
 

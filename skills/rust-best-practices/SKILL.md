@@ -1,14 +1,7 @@
 ---
 name: rust-best-practices
 description: >-
-  イディオマティックで堅牢、保守しやすい Rust を書く（Write idiomatic, robust, maintainable Rust）。
-  Rust コードを書く・レビューする・リファクタリングする・デバッグする・説明するときは必ずこのスキルを使う
-  （new crates, modules, functions, structs, traits, error types, async code, unsafe or FFI code,
-  Cargo.toml, tests, rustdoc）。Rust、cargo、crates、.rs ファイル、borrow checker、lifetimes、traits、
-  clippy、rustfmt のいずれかに触れられたら、ユーザーが「ベストプラクティス」や「イディオマティック」な
-  コードを求めていなくても発火する（Trigger on any mention of Rust, cargo, crates, .rs files, the borrow
-  checker, lifetimes, traits, clippy, or rustfmt）。Google Rust Style Guide、Rust API Guidelines、
-  Effective Rust、Rust Design Patterns、Microsoft の Pragmatic Rust Guidelines を統合した内容。
+  Rust の所有権、公開 API、エラー処理、unsafe 境界などの設計判断やレビューで参照する。単純な用語説明には不要。
 ---
 
 # Rust ベストプラクティス
@@ -24,10 +17,10 @@ description: >-
 
 ## 2. コードを返す前に
 
-次を実行し、報告されたものはすべて直す。
+プロジェクトの検証手順を優先し、変更に合う検査を以下から選ぶ。変更で生じた警告や失敗を直し、無関係な既存の問題は分けて報告する。
 
 ```bash
-cargo fmt
+cargo fmt --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test
 cargo doc --no-deps   # ライブラリ: 壊れたドキュメントリンクとドキュメント漏れを検出する
@@ -112,7 +105,7 @@ fn a_to_b(e: &mut MyEnum) {
 ### コンストラクタ、ビルダー、デフォルト
 
 - `Default` があっても `new()` を提供し、両者を一致させる（一方が他方に委譲する）。呼び出し側が `..Default::default()` と書けるように `Default` を derive または実装する。公開フィールドを持つオプションの寄せ集め構造体には、常に `Default` を持たせる。
-- オプションのパラメータが 2 つまでなら、固有のコンストラクタ（`new`、`with_a`、`with_b`）を使う。それを超える場合、または構築が検証や副作用を伴う場合は、ビルダーを追加する: `Foo::builder()` が `FooBuilder` を返し、セッターはフィールド名で命名し（`set_timeout` ではなく `timeout(d)`）失敗せず、`build() -> Result<Foo, Error>` がフィールド間のチェックを含むすべての検証を行う。`build` が値をムーブして取り出す必要がない限り、消費しないセッター（`&mut self -> &mut Self`）を優先する。
+- 引数の組み合わせや検証が複雑なときはビルダーを検討する。用途が明確なら単純なコンストラクタでよい。
 - バラバラの引数が 4 つ以上あるコンストラクタは、意味のある型にまとめる: 4 つの `&str` / `u64` パラメータではなく `Deposit::new(account, amount)`。
 
 ### 可視性と進化
@@ -255,7 +248,7 @@ fn a_to_b(e: &mut MyEnum) {
 - ユニットテストは、プライベートな内部のために `#[cfg(test)] mod tests { use super::*; .. }` に置く。公開 API から到達できるものは `tests/` の統合テストに置き、どちらでもよい場合はそちらを優先する。ドキュメントの例もテストである。
 - 言い換えた定数や鏡写しの分岐ではなく、観測可能な振る舞いと性質（単調性、往復変換、冪等性）をテストする。
 - バグを直す前に、失敗するテストを書く。feature の組み合わせとプラットフォーム固有の経路をそれぞれカバーする。
-- I/O、時間、乱数、ネットワークを行うものはすべてモックできなければならない: I/O を行う `Default` ではなく、`test-util` の背後の `new_mocked() -> (Self, MockCtrl)`。
+- I/O、時間、乱数などで再現性に問題がある場合は、固定入力や依存の差し替えを検討する。
 - 信頼できない入力のパーサーは `cargo fuzz` でファズする。ベンチマークは `criterion` か `divan` と `std::hint::black_box` で行う。`unsafe` には Miri を走らせる。
 - 失敗が読みやすくなるよう、アサーションに文脈を付ける: `assert_eq!(got, want, "input {input:?}")`。
 
@@ -265,9 +258,9 @@ fn a_to_b(e: &mut MyEnum) {
 
 ## 13. 最終チェックリスト
 
-Rust コードを返す前に、次を確認する。
+変更に関係する項目を確認する。既存の公開 API や規約を優先する。
 
-- `cargo fmt`、`cargo clippy -- -D warnings`、`cargo test` がクリーンである。
+- 選んだ検査の結果と未検証の範囲が分かる。
 - テスト以外に `unwrap()` がない（`main` では `Result` を返して `?` を使うか、`expect` を使う）。すべての `expect`、`assert`、`panic` に、関連する値を含むメッセージがある。
 - 公開関数は、`&String` や `&Vec<T>` ではなく、`&str`、`&[T]`、`impl AsRef<_>`、`impl IntoIterator` を取る。
 - すべての公開型が `Debug` と該当する一般的なトレイトを derive している。エラー型が `Error + Display + Send + Sync + 'static` を実装している。

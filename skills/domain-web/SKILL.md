@@ -151,6 +151,6 @@ impl IntoResponse for AppError {
 | 状況 | 参照先 |
 |------|-----|
 | 非同期パターン | m07-concurrency |
-| 状態管理 | m02-resource |
+| 状態管理 | [m02-resource](../rust-review/references/basics/m02-resource/guide.md) |
 | エラー処理 | m06-error-handling |
 | ミドルウェア設計 | m12-lifecycle |
