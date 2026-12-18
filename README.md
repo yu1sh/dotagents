@@ -7,7 +7,7 @@
 - Antigravity
 - Qwen Code
 
-## 初回セットアップ
+## Setup
 
 ```sh
 git clone https://github.com/yu1sh/dotagents.git
