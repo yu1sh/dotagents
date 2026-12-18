@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refero UI Design"
+  short_description: "Apply Refero DESIGN.md to UI work"
+  default_prompt: "Use $refero-design to choose and apply a suitable Refero DESIGN.md before this UI work."
