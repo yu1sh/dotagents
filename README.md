@@ -29,8 +29,8 @@ python3 install.py
 
 ## スキルを追加・編集する
 
-- `skills/` → Codex・Antigravity
+- `skills/` → Codex・Antigravity・Qwen Code
 - `claude/skills/` → Claude Code
 - `antigravity/skills/` → Antigravity 専用版
 
-対象のフォルダ内でスキルを追加・編集し、コミットしてプッシュします。Codex・Antigravity と同じ版を Claude Code でも使う場合は、`claude/skills/` に `skills/` 内のスキルを指すリンクを置きます。
+対象のフォルダ内でスキルを追加・編集し、コミットしてプッシュします。`skills/` のスキルを Claude Code でも使う場合は、`claude/skills/` にそのスキルへのリンクを置きます。
